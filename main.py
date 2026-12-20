@@ -16,11 +16,10 @@ def main() -> None:
     output.write_text(LINE + "\n", encoding="utf-8")
 
     local = Path(__file__).resolve().parent / "entry.txt"
-    local.write_text(LINE + "\n", encoding="utf-8")
-
-    cwd_entry = Path.cwd() / "entry.txt"
-    if cwd_entry.resolve() != local.resolve():
-        cwd_entry.write_text(LINE + "\n", encoding="utf-8")
+    try:
+        local.write_text(LINE + "\n", encoding="utf-8")
+    except OSError:
+        pass
 
     print(LINE)
 
